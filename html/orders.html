@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Admin Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Dark Mode Script - Apply Immediately -->
+    <script>
+        (function() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark-theme');
+                document.body.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+        </div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-card">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h2 class="logo-text">Admin<span>Pro</span></h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-home"></i></span>
+                            <span class="nav-text">Dashboard</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="analytics.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+                            <span class="nav-text">Analytics</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="users.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-users"></i></span>
+                            <span class="nav-text">Users</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-box"></i></span>
+                            <span class="nav-text">Products</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="orders.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+                            <span class="nav-text">Orders</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-cog"></i></span>
+                            <span class="nav-text">Settings</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="notifications.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-bell"></i></span>
+                            <span class="nav-text">Notifications</span>
+                            <span class="nav-badge">12</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile glass-card">
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=random&color=fff" alt="Admin">
+                    </div>
+                    <div class="profile-info">
+                        <h6>Admin User</h6>
+                        <span>Administrator</span>
+                    </div>
+                    <button class="profile-menu-btn">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar glass-card">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search orders...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    <button class="topbar-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Orders Content -->
+            <div class="dashboard-content">
+                <div class="welcome-card glass-card">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">
+                            <span class="greeting">Order</span>
+                            <span class="name">Management</span>
+                        </h1>
+                        <p class="welcome-subtitle">Kelola semua pesanan pelanggan Anda</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card stat-card-1">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" data-target="3420">0</h3>
+                            <p class="stat-label">Total Orders</p>
+                            <div class="stat-trend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card stat-card-2">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" data-target="125">0</h3>
+                            <p class="stat-label">Pending Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card stat-card-3">
+                        <div class="stat-icon">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" data-target="89">0</h3>
+                            <p class="stat-label">Sedang Diproses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card stat-card-4">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" data-target="3206">0</h3>
+                            <p class="stat-label">Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="table-card glass-card">
+                    <div class="card-header">
+                        <h5>Recent Transactions</h5>
+                        <div class="table-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="pending">Pending</button>
+                            <button class="filter-btn" data-filter="sedang">Sedang</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-status="completed">
+                                    <td>#001</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="">
+                                            <span>John Doe</span>
+                                        </div>
+                                    </td>
+                                    <td>Premium Package</td>
+                                    <td>$250</td>
+                                    <td><span class="status-badge status-success">Completed</span></td>
+                                    <td>2024-12-04</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="pending">
+                                    <td>#002</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=random" alt="">
+                                            <span>Jane Smith</span>
+                                        </div>
+                                    </td>
+                                    <td>Basic Package</td>
+                                    <td>$100</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>2024-12-04</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="sedang">
+                                    <td>#003</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=Bob+Johnson&background=random" alt="">
+                                            <span>Bob Johnson</span>
+                                        </div>
+                                    </td>
+                                    <td>Enterprise Package</td>
+                                    <td>$500</td>
+                                    <td><span class="status-badge status-sedang">Sedang</span></td>
+                                    <td>2024-12-04</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="sedang">
+                                    <td>#004</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=Alice+Williams&background=random" alt="">
+                                            <span>Alice Williams</span>
+                                        </div>
+                                    </td>
+                                    <td>Premium Package</td>
+                                    <td>$250</td>
+                                    <td><span class="status-badge status-sedang">Sedang</span></td>
+                                    <td>2024-12-03</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="sedang">
+                                    <td>#005</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=Michael+Brown&background=random" alt="">
+                                            <span>Michael Brown</span>
+                                        </div>
+                                    </td>
+                                    <td>Enterprise Package</td>
+                                    <td>$500</td>
+                                    <td><span class="status-badge status-sedang">Sedang</span></td>
+                                    <td>2024-12-04</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="pending">
+                                    <td>#006</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=Sarah+Davis&background=random" alt="">
+                                            <span>Sarah Davis</span>
+                                        </div>
+                                    </td>
+                                    <td>Basic Package</td>
+                                    <td>$100</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>2024-12-04</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="completed">
+                                    <td>#007</td>
+                                    <td>
+                                        <div class="table-user">
+                                            <img src="https://ui-avatars.com/api/?name=David+Wilson&background=random" alt="">
+                                            <span>David Wilson</span>
+                                        </div>
+                                    </td>
+                                    <td>Premium Package</td>
+                                    <td>$250</td>
+                                    <td><span class="status-badge status-success">Completed</span></td>
+                                    <td>2024-12-03</td>
+                                    <td>
+                                        <button class="table-action-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
+

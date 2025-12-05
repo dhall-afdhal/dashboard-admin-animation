@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Admin Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Dark Mode Script - Apply Immediately -->
+    <script>
+        (function() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark-theme');
+                document.body.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+        </div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-card">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h2 class="logo-text">Admin<span>Pro</span></h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-home"></i></span>
+                            <span class="nav-text">Dashboard</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="analytics.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+                            <span class="nav-text">Analytics</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="users.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-users"></i></span>
+                            <span class="nav-text">Users</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-box"></i></span>
+                            <span class="nav-text">Products</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="orders.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+                            <span class="nav-text">Orders</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-cog"></i></span>
+                            <span class="nav-text">Settings</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="notifications.html" class="nav-link">
+                            <span class="nav-icon"><i class="fas fa-bell"></i></span>
+                            <span class="nav-text">Notifications</span>
+                            <span class="nav-badge">12</span>
+                            <span class="nav-indicator"></span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile glass-card">
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=random&color=fff" alt="Admin">
+                    </div>
+                    <div class="profile-info">
+                        <h6>Admin User</h6>
+                        <span>Administrator</span>
+                    </div>
+                    <button class="profile-menu-btn">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar glass-card">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search notifications...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-btn">
+                        <i class="fas fa-check-double"></i>
+                    </button>
+                    <button class="topbar-btn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <div class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notifications Content -->
+            <div class="dashboard-content">
+                <div class="welcome-card glass-card">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">
+                            <span class="greeting">Notifications</span>
+                            <span class="name">Center</span>
+                        </h1>
+                        <p class="welcome-subtitle">Semua notifikasi dan pembaruan sistem</p>
+                    </div>
+                </div>
+
+                <!-- Notifications List -->
+                <div class="activity-card glass-card">
+                    <div class="card-header">
+                        <h5>All Notifications</h5>
+                        <button class="view-all-btn">Mark All as Read</button>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item" style="border-left: 4px solid var(--primary-color);">
+                            <div class="activity-avatar" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h6>New User Registered</h6>
+                                <p>John Doe has just registered to your platform</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                            <button class="table-action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="activity-item" style="border-left: 4px solid var(--success-color);">
+                            <div class="activity-avatar" style="background: linear-gradient(135deg, var(--success-color), #34d399);">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h6>Order Completed</h6>
+                                <p>Order #001 has been successfully completed</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                            <button class="table-action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="activity-item" style="border-left: 4px solid var(--warning-color);">
+                            <div class="activity-avatar" style="background: linear-gradient(135deg, var(--warning-color), #fbbf24);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h6>Low Stock Alert</h6>
+                                <p>Product "Coffee Beans" is running low on stock</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                            <button class="table-action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="activity-item" style="border-left: 4px solid var(--accent-color);">
+                            <div class="activity-avatar" style="background: linear-gradient(135deg, var(--accent-color), var(--primary-color));">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h6>System Update</h6>
+                                <p>System backup has been completed successfully</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                            <button class="table-action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="activity-item" style="border-left: 4px solid var(--primary-color);">
+                            <div class="activity-avatar" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h6>New Order Received</h6>
+                                <p>A new order has been placed by Jane Smith</p>
+                                <span class="activity-time">3 hours ago</span>
+                            </div>
+                            <button class="table-action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="activity-item" style="border-left: 4px solid var(--success-color);">
+                            <div class="activity-avatar" style="background: linear-gradient(135deg, var(--success-color), #34d399);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h6>Payment Received</h6>
+                                <p>Payment of $250 has been received for order #002</p>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                            <button class="table-action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
+
